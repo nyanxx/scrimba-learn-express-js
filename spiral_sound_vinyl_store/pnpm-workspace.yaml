@@ -1,0 +1,6 @@
+onlyBuiltDependencies:
+  - sqlite3
+  # - sqlite
+
+# ignoredBuiltDependencies:
+# - deps
