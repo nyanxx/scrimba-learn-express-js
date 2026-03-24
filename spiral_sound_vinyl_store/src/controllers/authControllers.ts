@@ -4,7 +4,6 @@ import {
   AuthenticationError,
   DuplicateError,
   ValidationError,
-  //   VerificationError,
 } from "../errors/errors";
 import { getDBConnection } from "../db/db";
 import { hash, compare } from "bcrypt";

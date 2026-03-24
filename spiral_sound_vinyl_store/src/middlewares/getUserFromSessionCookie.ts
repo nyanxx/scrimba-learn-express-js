@@ -8,12 +8,11 @@ export interface RequestWithUserId extends Request {
 
 export const getUserFromSessionCookie = async (
   request: Request,
-  response: Response,
+  _response: Response,
   next: NextFunction,
 ) => {
   try {
-    const session = request.session as CustomSession;
-    const userId = session.userId;
+    const { userId } = request.session as CustomSession;
     if (!userId) throw new AuthenticationError("Unauthorized", 401);
     (request as RequestWithUserId).userId = userId;
     next();
@@ -21,3 +20,11 @@ export const getUserFromSessionCookie = async (
     next(error);
   }
 };
+
+// usage: const userId = getUserFromSessionCookie(request);
+// const getUserFromSessionCookie = (request: Request): number => {
+//   const session = request.session as CustomSession;
+//   const userId = session.userId;
+//   if (!userId) throw new AuthenticationError("Unauthorized", 401);
+//   return userId;
+// };

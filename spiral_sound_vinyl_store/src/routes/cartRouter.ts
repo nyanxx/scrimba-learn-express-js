@@ -9,8 +9,9 @@ import {
 import { getUserFromSessionCookie } from "../middlewares/getUserFromSessionCookie";
 
 export const cartRouter: Router = Router();
-cartRouter.get("/", getUserFromSessionCookie, getAll);
+cartRouter.use(getUserFromSessionCookie);
+cartRouter.get("/", getAll);
 cartRouter.post("/add", addToCart);
-cartRouter.get("/cart-count", getUserFromSessionCookie, getCount);
+cartRouter.get("/cart-count", getCount);
 cartRouter.delete("/all", deleteAll);
-cartRouter.delete("/:itemId", getUserFromSessionCookie, deleteItem);
+cartRouter.delete("/:itemId", deleteItem);
